@@ -42,7 +42,7 @@ Some shortcuts provide **toggle** or **cycle** behaviour as a convenience on top
 
 | Action | Default Shortcut | Notes |
 |--------|-----------------|-------|
-| [Place Note](Actions#beat) | `0`–`9` | Target value depends on track type |
+| [Place Note](Actions#beat) | `0`–`9` / `1` | **Tab**: digits accumulate as fret number; **Notation** (e.g. piano): `1` places note at current grid position (clef-aware); **Percussion**: see mapping below |
 | Toggle Rest | `R` | Calls [Set Rest](Actions#beat) with negated value |
 | [Insert Rest Before](Actions#beat) | `Shift+[` | |
 | [Insert Rest After](Actions#beat) | `Shift+]` | |
@@ -68,26 +68,26 @@ Other articulations can be set through the sidebar.
 
 | Action | Default Shortcut |
 |--------|-----------------|
-| [Insert Bar Before](Actions#bar) | `Mod+Shift+[` |
-| [Insert Bar After](Actions#bar) | `Mod+Shift+]` |
+| [Insert Bar Before](Actions#bar) | `Mod+Alt+[` |
+| [Insert Bar After](Actions#bar) | `Mod+Alt+]` |
 | [Delete Bar](Actions#bar) | `Mod+Del` |
 
 ### Track
 
-| Action | Default Shortcut |
-|--------|-----------------|
-| [Add Track](Actions#track) | `Mod+Shift+T` |
-| [Delete Track](Actions#track) | `Mod+Shift+Del` |
+| Action | Default Shortcut | Notes |
+|--------|-----------------|-------|
+| [Add Track](Actions#track) | `Mod+Alt+T` | Opens preset selection dialog |
+| [Delete Track](Actions#track) | `Mod+Shift+Del` | |
 
 ## History & Clipboard
 
-| Action | Default Shortcut |
-|--------|-----------------|
-| [Undo](Actions#history--clipboard) | `Mod+Z` |
-| [Redo](Actions#history--clipboard) | `Mod+Shift+Z` |
-| [Copy](Actions#history--clipboard) | `Mod+C` |
-| [Paste](Actions#history--clipboard) | `Mod+V` |
-| [Cut](Actions#history--clipboard) | `Mod+X` |
+| Action | Default Shortcut | Notes |
+|--------|-----------------|-------|
+| [Undo](Actions#history--clipboard) | `Mod+Z` | Coming soon |
+| [Redo](Actions#history--clipboard) | `Mod+Shift+Z` | Coming soon |
+| [Copy](Actions#history--clipboard) | `Mod+C` | Coming soon |
+| [Paste](Actions#history--clipboard) | `Mod+V` | Coming soon |
+| [Cut](Actions#history--clipboard) | `Mod+X` | Coming soon |
 
 ## View
 
@@ -97,10 +97,20 @@ Other articulations can be set through the sidebar.
 
 ---
 
-## Customisation (Planned)
+## Customisation
 
-In a future release, users will be able to:
+Shortcuts are fully customisable through the **Keyboard Shortcuts** panel (toolbar keyboard icon or `Mod+K`):
 
-- Remap any shortcut via a settings panel.
-- Export and import shortcut profiles (JSON).
-- Reset individual or all shortcuts to defaults.
+- **Remap** any shortcut by clicking its key badge and pressing a new combination.
+- **Unbind** a shortcut or **reset** it to the default.
+- **Reset All** restores every binding to factory defaults.
+- **Percussion digit mapping** — configure which articulation each digit key (0–9) triggers on percussion tracks.
+
+Bindings persist in `localStorage`. Certain browser-reserved combinations (e.g. `Mod+T`, `Mod+W`) are disallowed; others that overlap with browser defaults (e.g. `Mod+Z` for undo) are overridden with a warning badge in the panel.
+
+### Browser shortcut conflicts
+
+| Type | Behaviour |
+|------|-----------|
+| **Hard conflict** (e.g. `Mod+T`, `Mod+N`, `Mod+W`) | Disallowed — the browser intercepts these before the page can handle them. Alternative defaults use `Mod+Alt` variants. |
+| **Soft override** (e.g. `Mod+Z`, `Mod+C`, `Space`) | Allowed with a warning badge — CoTab captures the event and the browser default is suppressed. |
