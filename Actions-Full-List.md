@@ -1,6 +1,6 @@
 # Actions — Full List
 
-> **Auto-generated** — do not edit manually. Last updated: 2026-03-09
+> **Auto-generated** — do not edit manually. Last updated: 2026-03-16
 
 See [Actions](Actions) for a conceptual overview of the action system.
 
@@ -10,6 +10,7 @@ See [Actions](Actions) for a conceptual overview of the action system.
 |----------|--------:|-----------|
 | `edit.bar` | 3 | Yes |
 | `edit.beat` | 24 | Yes |
+| `edit.history` | 2 | Yes |
 | `edit.note` | 16 | Yes |
 | `edit.score` | 4 | Yes |
 | `edit.staff` | 3 | Yes |
@@ -17,7 +18,7 @@ See [Actions](Actions) for a conceptual overview of the action system.
 | `navigation` | 8 | No |
 | `playback` | 2 | No |
 | `view` | 4 | No |
-| **Total** | **70** | |
+| **Total** | **72** | |
 
 ## `edit.bar` (CRDT)
 
@@ -34,7 +35,7 @@ See [Actions](Actions) for a conceptual overview of the action system.
 | `edit.beat.deleteNote` | deleteNote | — | *(none)* |
 | `edit.beat.insertRestAfter` | insertRestAfter | — | `duration: number` |
 | `edit.beat.insertRestBefore` | insertRestBefore | — | `duration: number` |
-| `edit.beat.placeNote` | placeNote | — | *(none)* |
+| `edit.beat.placeNote` | placeNote | — | `targetValue: number` |
 | `edit.beat.setBrushType` | setBrushType | — | `value: number` |
 | `edit.beat.setCrescendo` | setCrescendo | — | `value: number` |
 | `edit.beat.setDeadSlapped` | setDeadSlapped | — | `value: boolean` |
@@ -55,6 +56,13 @@ See [Actions](Actions) for a conceptual overview of the action system.
 | `edit.beat.setWhammyBarType` | setWhammyBarType | — | `value: number` |
 | `edit.beat.toggleEmpty` | toggleEmpty | — | *(none)* |
 | `edit.beat.togglePercussionArticulation` | togglePercussionArticulation | — | `gp7Id: number` |
+
+## `edit.history` (CRDT)
+
+| Action ID | Name | Description | Parameters |
+|-----------|------|-------------|------------|
+| `edit.redo` | redo | — | *(none)* |
+| `edit.undo` | undo | — | *(none)* |
 
 ## `edit.note` (CRDT)
 

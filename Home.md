@@ -14,6 +14,6 @@ These pages are maintained by the [Generate Wiki](../actions/workflows/generate-
 <!-- GENERATED-PAGES:START -->
 | Page | Last updated |
 |------|-------------|
-| [Actions — Full List](Actions-Full-List) | — |
-| [Signaling Server API](Signaling-Server-API) | — |
+| [Actions — Full List](Actions-Full-List) | 2026-03-16 |
+| [Signaling Server API](Signaling-Server-API) | 2026-03-16 |
 <!-- GENERATED-PAGES:END -->
